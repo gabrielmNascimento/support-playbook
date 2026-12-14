@@ -1,0 +1,9 @@
+# Bancos com dados de teste (não versionar)
+*.db
+*-wal
+*-shm
+*-journal
+
+# Temporários
+*.tmp
+.DS_Store

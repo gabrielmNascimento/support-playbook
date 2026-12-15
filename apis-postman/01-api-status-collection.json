@@ -1,0 +1,107 @@
+{
+	"info": {
+		"_postman_id": "7f3a1c9e-2b4d-4e8a-9f01-01apistatus01",
+		"name": "01-API-Status-Troubleshooting",
+		"description": "HTTP status troubleshooting with httpbin.org: 200 OK (baseline), 401/200 Bearer auth and 429 rate limit. Created as a Collection v2.1 file — import in Postman > Import; run via GUI or Newman.\n\nRequest 2 has two variants: '401' (no token) and '200 with Bearer' (Authorization: Bearer token_teste_123).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Request 1 - 200 OK (Baseline)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://httpbin.org/get?client=enterprise_test",
+					"protocol": "https",
+					"host": [
+						"httpbin",
+						"org"
+					],
+					"path": [
+						"get"
+					],
+					"query": [
+						{
+							"key": "client",
+							"value": "enterprise_test"
+						}
+					]
+				},
+				"description": "Baseline: expect 200. In the response, check Headers (Content-Type: application/json, Date) and the time in ms."
+			},
+			"response": []
+		},
+		{
+			"name": "Request 2a - 401 Unauthorized (no token)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://httpbin.org/bearer",
+					"protocol": "https",
+					"host": [
+						"httpbin",
+						"org"
+					],
+					"path": [
+						"bearer"
+					]
+				},
+				"description": "No Authorization header: expect 401 and WWW-Authenticate: Bearer. Simulates a client with no token / missing Bearer prefix."
+			},
+			"response": []
+		},
+		{
+			"name": "Request 2b - 200 OK (Bearer token_teste_123)",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "token_teste_123",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://httpbin.org/bearer",
+					"protocol": "https",
+					"host": [
+						"httpbin",
+						"org"
+					],
+					"path": [
+						"bearer"
+					]
+				},
+				"description": "Authorization > Bearer Token = token_teste_123: expect 200 with {\"authenticated\": true, \"token\": \"token_teste_123\"}. To reproduce the 401 in the GUI: delete the token (or the Authorization tab) and Send again."
+			},
+			"response": []
+		},
+		{
+			"name": "Request 3 - 429 Too Many Requests (Rate Limit)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://httpbin.org/status/429",
+					"protocol": "https",
+					"host": [
+						"httpbin",
+						"org"
+					],
+					"path": [
+						"status",
+						"429"
+					]
+				},
+				"description": "Expect 429: how Postman displays a rate-limit block."
+			},
+			"response": []
+		}
+	]
+}

@@ -1,9 +1,10 @@
-# Bancos com dados de teste (não versionar)
+# Test databases (do not version)
 *.db
 *-wal
 *-shm
 *-journal
 
-# Temporários
+# Temporary files
 *.tmp
 .DS_Store
+node_modules/
